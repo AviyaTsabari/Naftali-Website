@@ -287,11 +287,12 @@ Done in the current codebase: Hebrew RTL pages, product and poem APIs, cart foun
 
 ### Administrator UI
 
-A single administrator can sign in at `/admin/login` using credentials from the root `.env`:
+A single administrator can sign in at `/admin/login`. For now the default credentials are:
 
-* `ADMIN_USERNAME`
-* `ADMIN_PASSWORD`
-* `ADMIN_TOKEN_SECRET`
+* Username: `Naftali`
+* Password: `0000`
+
+Override them with `ADMIN_USERNAME`, `ADMIN_PASSWORD`, and `ADMIN_TOKEN_SECRET` in the root `.env` when needed. The login field is a plain username (no email validation).
 
 After login the dashboard supports CRUD for products and poems, and read-only viewing of existing orders (seeded sample orders until checkout is connected). Auth is enforced on the backend with JWT bearer tokens.
 
