@@ -1,4 +1,6 @@
 import { TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter } from '@angular/router';
 import { Product } from '../../models/product';
 import { Cart } from '../../services/cart';
@@ -20,7 +22,7 @@ describe('Header', () => {
     localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [Header],
-      providers: [provideRouter([]), Cart],
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting(), Cart],
     }).compileComponents();
   });
 
@@ -82,13 +84,18 @@ describe('Header', () => {
     expect(fixture.nativeElement.textContent).toContain('התשלום יתאפשר בקרוב');
   });
 
-  it('opens the login preview', () => {
+  it('opens the admin login form', () => {
     const fixture = TestBed.createComponent(Header);
     fixture.detectChanges();
 
     fixture.nativeElement.querySelector('.login-button').click();
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.textContent).toContain('תצוגה מקדימה — הכניסה תתאפשר בקרוב');
+    expect(fixture.nativeElement.textContent).toContain('כניסת מנהל');
+    const username = fixture.nativeElement.querySelector(
+      'input[name="username"]',
+    ) as HTMLInputElement;
+    expect(username.disabled).toBeFalse();
+    expect(username.type).toBe('text');
   });
 });

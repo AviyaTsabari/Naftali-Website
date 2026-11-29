@@ -37,7 +37,7 @@ The project currently includes:
 * Same-origin API mode via Angular proxy in development, and SPA served by FastAPI after `ng build`
 * Docker and `render.yaml` packaging for a future always-on public deploy
 
-Visitor login remains a visual preview only. An administrator UI is available at `/admin` for a single backend-authenticated user. Payments, customer accounts, WhatsApp newsletter, and the AI assistant are not implemented yet.
+The header Log In button opens administrator login (username + password, no email check). The admin dashboard is at `/admin`. Customer accounts, payments, WhatsApp newsletter, and the AI assistant are not implemented yet.
 
 ## Tech Stack
 
