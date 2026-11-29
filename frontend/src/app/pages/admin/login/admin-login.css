@@ -1,0 +1,84 @@
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.login-panel {
+  width: min(26rem, 100%);
+  padding: 1.75rem;
+  background: var(--glass-bg);
+  border: var(--glass-border);
+  border-radius: var(--radius-soft);
+  box-shadow: var(--glass-edge), var(--shadow-soft);
+  backdrop-filter: var(--glass-blur);
+  animation: rise-in 0.4s var(--ease-out);
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  color: var(--color-bronze);
+  letter-spacing: 0.04em;
+  font-size: 0.9rem;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.6rem, 4vw, 2rem);
+}
+
+.lead {
+  margin: 0 0 1.25rem;
+  color: var(--color-stone);
+}
+
+form {
+  display: grid;
+  gap: 0.55rem;
+}
+
+label {
+  color: var(--color-walnut);
+  font-weight: 500;
+}
+
+input,
+button {
+  padding: 0.7rem 0.85rem;
+  border-radius: 0.65rem;
+  border: 1px solid rgb(255 255 255 / 45%);
+  background: rgb(251 248 243 / 70%);
+  box-shadow: var(--glass-edge);
+}
+
+button {
+  margin-block-start: 0.5rem;
+  background: var(--color-walnut);
+  color: var(--color-ivory);
+  border-color: var(--color-walnut);
+  border-radius: 999px;
+  font-weight: 500;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-soft);
+}
+
+button:disabled,
+input:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.error {
+  margin: 0.25rem 0 0;
+  color: #8a3b2d;
+}
+
+.back {
+  display: inline-block;
+  margin-block-start: 1.1rem;
+  color: var(--color-stone);
+}

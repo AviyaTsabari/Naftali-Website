@@ -1,0 +1,52 @@
+.page-head h1 {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+}
+
+.page-head p {
+  margin: 0 0 1.5rem;
+  color: var(--color-stone);
+}
+
+.error {
+  color: #8a3b2d;
+}
+
+.links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+}
+
+.link-tile {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.25rem 1.35rem;
+  background: var(--glass-bg);
+  border: var(--glass-border);
+  border-radius: var(--radius-soft);
+  box-shadow: var(--glass-edge), var(--shadow-soft);
+  backdrop-filter: var(--glass-blur);
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+}
+
+.link-tile:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--glass-edge), var(--shadow-lift);
+}
+
+.label {
+  color: var(--color-bronze);
+  font-size: 0.95rem;
+}
+
+.link-tile strong {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--color-walnut);
+}
+
+.hint {
+  color: var(--color-stone);
+  font-size: 0.92rem;
+}

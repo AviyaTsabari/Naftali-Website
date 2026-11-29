@@ -1,5 +1,9 @@
-<app-header />
-<main class="main">
+@if (!isAdminRoute()) {
+  <app-header />
+}
+<main class="main" [class.admin-main]="isAdminRoute()">
   <router-outlet />
 </main>
-<app-footer />
+@if (!isAdminRoute()) {
+  <app-footer />
+}

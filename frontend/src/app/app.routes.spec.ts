@@ -5,6 +5,7 @@ import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { API_URL } from './core/api';
 import { routes } from './app.routes';
+import { AdminLogin } from './pages/admin/login/admin-login';
 import { ContactPage } from './pages/contact/contact';
 import { HomePage } from './pages/home/home';
 import { PoetryPage } from './pages/poetry/poetry';
@@ -25,6 +26,7 @@ function flushCatalog(): void {
 
 describe('routes', () => {
   beforeEach(() => {
+    localStorage.clear();
     TestBed.configureTestingModule({
       providers: [provideRouter(routes), provideHttpClient(), provideHttpClientTesting()],
     });
@@ -80,5 +82,13 @@ describe('routes', () => {
     flushCatalog();
 
     expect(page).toBeInstanceOf(HomePage);
+  });
+
+  it('opens the admin login page', async () => {
+    const harness = await RouterTestingHarness.create();
+    const page = await harness.navigateByUrl('/admin/login', AdminLogin);
+
+    expect(page).toBeInstanceOf(AdminLogin);
+    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain('כניסת מנהל');
   });
 });

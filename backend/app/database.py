@@ -1,10 +1,11 @@
 import logging
 import os
 from collections.abc import Generator
+from datetime import datetime
 from pathlib import Path
 
 from dotenv import load_dotenv
-from sqlalchemy import create_engine, select
+from sqlalchemy import DateTime, Text, create_engine, select
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, sessionmaker
 
@@ -39,6 +40,20 @@ class PoemRow(Base):
     date: Mapped[str]
     title: Mapped[str] = mapped_column(default="")
     body: Mapped[str]
+
+
+class OrderRow(Base):
+    __tablename__ = "orders"
+
+    id: Mapped[str] = mapped_column(primary_key=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    customer_name: Mapped[str]
+    customer_email: Mapped[str]
+    customer_phone: Mapped[str] = mapped_column(default="")
+    status: Mapped[str]
+    items_json: Mapped[str] = mapped_column(Text)
+    total: Mapped[float]
+    notes: Mapped[str] = mapped_column(default="")
 
 
 _engine: Engine | None = None
@@ -101,6 +116,9 @@ def _seed() -> None:
                     for item in MOCK_POEMS
                 ]
             )
+        from app.services.orders import seed_orders_if_empty
+
+        seed_orders_if_empty(session)
         session.commit()
 
 

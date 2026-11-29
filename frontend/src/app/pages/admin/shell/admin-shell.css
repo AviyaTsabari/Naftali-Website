@@ -1,0 +1,86 @@
+.admin-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  padding: 1rem clamp(1rem, 3vw, 2rem);
+  background: var(--glass-bg);
+  border-block-end: var(--glass-border);
+  box-shadow: var(--glass-edge);
+  backdrop-filter: var(--glass-blur);
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--color-walnut);
+  font-weight: 600;
+}
+
+.admin-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  flex: 1;
+}
+
+.admin-nav a {
+  color: var(--color-stone);
+  padding-block: 0.2rem;
+  border-block-end: 2px solid transparent;
+  transition: color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+}
+
+.admin-nav a:hover,
+.admin-nav a.active {
+  color: var(--color-walnut);
+  border-block-end-color: var(--color-bronze);
+}
+
+.admin-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.site-link {
+  color: var(--color-stone);
+  font-size: 0.95rem;
+}
+
+.logout {
+  border: 1px solid rgb(74 50 36 / 25%);
+  background: rgb(251 248 243 / 70%);
+  color: var(--color-walnut);
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+}
+
+.logout:hover {
+  background: var(--color-walnut);
+  color: var(--color-ivory);
+}
+
+.admin-main {
+  flex: 1;
+  width: min(72rem, calc(100% - 2rem));
+  margin-inline: auto;
+  padding: 1.75rem 0 3rem;
+}
+
+@media (max-width: 720px) {
+  .admin-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-actions {
+    justify-content: space-between;
+  }
+}

@@ -1,0 +1,149 @@
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-end: 1.25rem;
+}
+
+.page-head h1 {
+  margin: 0 0 0.3rem;
+  font-size: clamp(1.7rem, 3vw, 2.1rem);
+}
+
+.page-head p {
+  margin: 0;
+  color: var(--color-stone);
+}
+
+.message {
+  color: var(--color-walnut);
+}
+
+.error {
+  color: #8a3b2d;
+}
+
+.editor {
+  display: grid;
+  gap: 0.5rem;
+  margin-block-end: 1.5rem;
+  padding: 1.2rem 1.3rem;
+  background: var(--glass-bg);
+  border: var(--glass-border);
+  border-radius: var(--radius-soft);
+  box-shadow: var(--glass-edge), var(--shadow-soft);
+  backdrop-filter: var(--glass-blur);
+}
+
+.editor h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.25rem;
+}
+
+label {
+  color: var(--color-walnut);
+  font-weight: 500;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
+select,
+textarea {
+  padding: 0.65rem 0.8rem;
+  border-radius: 0.65rem;
+  border: 1px solid rgb(255 255 255 / 45%);
+  background: rgb(251 248 243 / 70%);
+  box-shadow: var(--glass-edge);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 400;
+}
+
+.form-actions,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.form-actions {
+  margin-block-start: 0.4rem;
+}
+
+button.primary,
+button.ghost,
+button.danger {
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  border: 1px solid transparent;
+}
+
+button.primary {
+  background: var(--color-walnut);
+  color: var(--color-ivory);
+  border-color: var(--color-walnut);
+}
+
+button.ghost {
+  background: rgb(251 248 243 / 70%);
+  color: var(--color-walnut);
+  border-color: rgb(74 50 36 / 22%);
+}
+
+button.danger {
+  background: transparent;
+  color: #8a3b2d;
+  border-color: rgb(138 59 45 / 35%);
+}
+
+.table-wrap {
+  overflow-x: auto;
+  background: var(--glass-bg);
+  border: var(--glass-border);
+  border-radius: var(--radius-soft);
+  box-shadow: var(--glass-edge);
+  backdrop-filter: var(--glass-blur);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.85rem 1rem;
+  text-align: start;
+  border-block-end: 1px solid rgb(74 50 36 / 10%);
+}
+
+th {
+  color: var(--color-walnut);
+  font-weight: 600;
+  background: rgb(255 255 255 / 28%);
+}
+
+tbody tr:last-child td {
+  border-block-end: 0;
+}
+
+.ghost-link {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.45rem 0.95rem;
+  background: rgb(251 248 243 / 70%);
+  color: var(--color-walnut);
+  border: 1px solid rgb(74 50 36 / 22%);
+}

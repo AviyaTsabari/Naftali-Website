@@ -6,7 +6,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
+from app.api.auth import router as auth_router
 from app.api.health import router as health_router
+from app.api.orders import router as orders_router
 from app.api.poems import router as poems_router
 from app.api.products import router as products_router
 from app.database import init_database
@@ -34,8 +36,10 @@ app.add_middleware(
 )
 
 app.include_router(health_router)
+app.include_router(auth_router)
 app.include_router(products_router)
 app.include_router(poems_router)
+app.include_router(orders_router)
 
 
 if STATIC_DIR.exists():

@@ -1,0 +1,88 @@
+<section class="admin-page">
+  <header class="page-head">
+    <div>
+      <h1>מוצרים</h1>
+      <p>הוספה, עריכה ומחיקה של פריטי החנות.</p>
+    </div>
+    <button type="button" class="primary" (click)="startCreate()">מוצר חדש</button>
+  </header>
+
+  @if (message()) {
+    <p class="message" role="status">{{ message() }}</p>
+  }
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+
+  @if (showForm()) {
+    <form class="editor" (ngSubmit)="save()" novalidate>
+      <h2>{{ editingId() ? 'עריכת מוצר' : 'מוצר חדש' }}</h2>
+
+      @if (!editingId()) {
+        <label for="product-id">מזהה (אופציונלי)</label>
+        <input id="product-id" name="id" [(ngModel)]="form.id" />
+      }
+
+      <label for="product-name">שם</label>
+      <input id="product-name" name="name" [(ngModel)]="form.name" required />
+
+      <label for="product-category">קטגוריה</label>
+      <select id="product-category" name="category" [(ngModel)]="form.category">
+        @for (category of categories; track category.id) {
+          <option [value]="category.id">{{ category.label }}</option>
+        }
+      </select>
+
+      <label for="product-price">מחיר</label>
+      <input id="product-price" name="price" type="number" min="0" step="1" [(ngModel)]="form.price" />
+
+      <label for="product-image">כתובת תמונה</label>
+      <input id="product-image" name="image" [(ngModel)]="form.image" />
+
+      <label for="product-description">תיאור</label>
+      <textarea id="product-description" name="description" rows="3" [(ngModel)]="form.description"></textarea>
+
+      <label class="check">
+        <input type="checkbox" name="available" [(ngModel)]="form.available" />
+        זמין לרכישה
+      </label>
+
+      <div class="form-actions">
+        <button type="submit" class="primary">שמירה</button>
+        <button type="button" class="ghost" (click)="cancelForm()">ביטול</button>
+      </div>
+    </form>
+  }
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>שם</th>
+          <th>קטגוריה</th>
+          <th>מחיר</th>
+          <th>זמין</th>
+          <th>פעולות</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (product of products(); track product.id) {
+          <tr>
+            <td>{{ product.name }}</td>
+            <td>{{ categoryLabel(product.category) }}</td>
+            <td>{{ product.price }}</td>
+            <td>{{ product.available ? 'כן' : 'לא' }}</td>
+            <td class="actions">
+              <button type="button" class="ghost" (click)="startEdit(product)">עריכה</button>
+              <button type="button" class="danger" (click)="remove(product)">מחיקה</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5">אין מוצרים להצגה</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

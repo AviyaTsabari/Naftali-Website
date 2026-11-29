@@ -1,0 +1,39 @@
+<section class="login-page">
+  <div class="login-panel">
+    <p class="eyebrow">אזור ניהול</p>
+    <h1>כניסת מנהל</h1>
+    <p class="lead">משתמש יחיד עם הרשאות מלאות לניהול הקטלוג וההזמנות.</p>
+
+    <form (ngSubmit)="submit()" novalidate>
+      <label for="admin-username">שם משתמש</label>
+      <input
+        id="admin-username"
+        name="username"
+        type="text"
+        autocomplete="username"
+        [(ngModel)]="username"
+        [disabled]="submitting()"
+      />
+
+      <label for="admin-password">סיסמה</label>
+      <input
+        id="admin-password"
+        name="password"
+        type="password"
+        autocomplete="current-password"
+        [(ngModel)]="password"
+        [disabled]="submitting()"
+      />
+
+      @if (error()) {
+        <p class="error" role="alert">{{ error() }}</p>
+      }
+
+      <button type="submit" [disabled]="submitting()">
+        {{ submitting() ? 'מתחבר…' : 'כניסה' }}
+      </button>
+    </form>
+
+    <a routerLink="/" class="back">חזרה לאתר</a>
+  </div>
+</section>
