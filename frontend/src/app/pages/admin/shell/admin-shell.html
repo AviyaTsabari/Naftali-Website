@@ -1,0 +1,18 @@
+<div class="admin-shell">
+  <header class="admin-header">
+    <a routerLink="/admin" class="brand">ניהול סטודיו נפתלי</a>
+    <nav class="admin-nav" aria-label="ניווט ניהול">
+      <a routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">לוח בקרה</a>
+      <a routerLink="/admin/products" routerLinkActive="active">מוצרים</a>
+      <a routerLink="/admin/poems" routerLinkActive="active">שירים</a>
+      <a routerLink="/admin/orders" routerLinkActive="active">הזמנות</a>
+    </nav>
+    <div class="admin-actions">
+      <a routerLink="/" class="site-link">לאתר הציבורי</a>
+      <button type="button" class="logout" (click)="logout()">יציאה</button>
+    </div>
+  </header>
+  <main class="admin-main">
+    <router-outlet />
+  </main>
+</div>

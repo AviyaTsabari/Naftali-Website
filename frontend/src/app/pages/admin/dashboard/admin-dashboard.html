@@ -1,0 +1,28 @@
+<section class="dashboard">
+  <header class="page-head">
+    <h1>לוח בקרה</h1>
+    <p>ניהול מוצרים, שירים וצפייה בהזמנות קיימות.</p>
+  </header>
+
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+
+  <div class="links">
+    <a routerLink="/admin/products" class="link-tile">
+      <span class="label">מוצרים</span>
+      <strong>{{ productCount() }}</strong>
+      <span class="hint">הוספה, עריכה ומחיקה</span>
+    </a>
+    <a routerLink="/admin/poems" class="link-tile">
+      <span class="label">שירים</span>
+      <strong>{{ poemCount() }}</strong>
+      <span class="hint">הוספה, עריכה ומחיקה</span>
+    </a>
+    <a routerLink="/admin/orders" class="link-tile">
+      <span class="label">הזמנות</span>
+      <strong>{{ orderCount() }}</strong>
+      <span class="hint">צפייה בפרטים</span>
+    </a>
+  </div>
+</section>

@@ -1,0 +1,45 @@
+<section class="admin-page">
+  <header class="page-head">
+    <div>
+      <h1>הזמנות</h1>
+      <p>צפייה בהזמנות קיימות ובפרטיהן.</p>
+    </div>
+  </header>
+
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>מספר</th>
+          <th>תאריך</th>
+          <th>לקוח</th>
+          <th>סטטוס</th>
+          <th>סה״כ</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (order of orders(); track order.id) {
+          <tr>
+            <td>{{ order.id }}</td>
+            <td>{{ order.created_at | date: 'dd/MM/yyyy HH:mm' }}</td>
+            <td>{{ order.customer_name }}</td>
+            <td>{{ statusLabels[order.status] }}</td>
+            <td>{{ order.total }}</td>
+            <td class="actions">
+              <a class="ghost-link" [routerLink]="['/admin/orders', order.id]">פרטים</a>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6">אין הזמנות להצגה</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
